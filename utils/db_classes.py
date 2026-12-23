@@ -1,12 +1,12 @@
-# Mon, 21.12.2026 (@ Pixel 10a)
+# Created Mon, 21.12.2026 (@ Pixel 10a)
 # (based on 02.-14.11.)
 
-# = Ver. 1 =
+# = this file: v0.1.0 =
 
 # 22.12.: changed file name 
 # ("db_methods" -> "db_classes.py")
 
-class DataTableBase():  # abstract base class
+class _DataTableBase():  # abstract base class
 
     def select(self, *columns):
         collumn_indices = []
@@ -34,7 +34,8 @@ class DataTableBase():  # abstract base class
     def select_where(self, column:str, value):
         pass
 
-    def select_distinct(self, *columns):  # Or only one 'column'?
+    # 23.12. [v0.1.0]: changed name (not 'select_distinct()'?)
+    def distinct(self, *columns):  # Or just one 'column'?
         pass
 
     def select_ord_by(self, **columns):
@@ -57,7 +58,7 @@ class DataTableBase():  # abstract base class
         return error
 
 
-class DataTable( DataTableBase ):
+class DataTable( _DataTableBase ):
 
     def __init__( self, columns:list|tuple, column_types:list|tuple|None = None, 
             primary_keys:list|tuple|None = None, data:set = set() ):
@@ -100,3 +101,17 @@ class DataTable( DataTableBase ):
         #if self.select(primary_keys).count() != self.select_distinct(primary_keys).count():
         #    err = 
         pass
+
+
+    def insert(self, columns:list|tuple, values:list|tuple):
+        pass
+    
+    def update(self, column:str, value):
+        pass
+
+
+class DataTableExported( _DataTableBase ):
+    
+    def __init__(self, columns:list|tuple, data:list|tuple = ()):
+        self.columns = tuple(columns)
+        self.data = tuple(data)
