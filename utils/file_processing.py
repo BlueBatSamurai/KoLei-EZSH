@@ -1,13 +1,15 @@
 # Created Thu, 03.12.2026 (@ Pixel 10a)
 # (based on 14.11., 24.11. & ??) 
 
-# = this file: v1.1.0 =
+# = this file: v1.2.0 =
 
 # (small fix 20.12.2026 - added 'self.' in line 24)
 
-# Note: Is 'data' a python keyword??
+# ~Note: Is 'data' a python keyword??~
 
-class ProcessCurser():
+# [v1.2] 28.12.2026: Changed class name. ("Curser" -> "Cursor"!)
+
+class ProcessCursor():
 
     def __init__(self, data:str|bytes):
 
@@ -18,7 +20,7 @@ class ProcessCurser():
     def process_until(self, marker:str|bytes):
 
         if type(marker) != type(self.data):
-            err = "'marker' must be of same type as '.data' "
+            err = "(ProcessCursor) 'marker' must be of same type as '.data' "
             err += f"(expected '{type(self.data)}', got '{type(marker)}')"
             raise TypeError(err)
 
@@ -26,8 +28,9 @@ class ProcessCurser():
 
         if m_pos == -1:
             # Modified (v1.1)
-            data_shortened = self.data[:10] + "..." if len(self.data) > 13  else self.data  # ??
-            err = f"(ProcessCurser) Can't find '{marker}' in {data_shortened} at position >= {self.current_pos}."
+            cutoff = 15
+            data_shortened = self.data[:cutoff-3] + "..." if len(self.data) > cutoff else self.data  # ??
+            err = f"(ProcessCursor) Can't find '{marker}' in {data_shortened} at position >= {self.current_pos}."
             raise ValueError(err)
         else:
             content = self.data[ self.current_pos : m_pos ]
