@@ -1,10 +1,10 @@
 # Created Wed, 23.12.2026 (@ PC)
 # (based on 11.-14.11.)
 
-# = this file: v1.0.0 =
+# = this file: v1.0.1 =
 # (BB-TXT-DB format v1.0.0)
 
-from file_processing import ProcessCurser
+from file_processing import ProcessCursor
 from db_classes import DataTable
 
 
@@ -56,7 +56,7 @@ def read_db_file(file_pth):
 
 # Helper functions
 
-def _split_by_semicolons(stuff:str)
+def _split_by_semicolons(stuff:str):
 
     split = stuff.split(";")
 
