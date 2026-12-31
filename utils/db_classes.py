@@ -1,7 +1,7 @@
 # Created Mon, 21.12.2026 (@ Pixel 10a)
 # (based on 02.-14.11.)
 
-# = this file: v0.1.0 =
+# = this file: v0.2.0 =
 
 # 22.12.: changed file name 
 # ("db_methods" -> "db_classes.py")
@@ -70,19 +70,21 @@ class DataTable( _DataTableBase ):
             else:  # Added this check here, where it's actually needed...
                 err = f"Column name {x} cannot appear twice."
                 raise ValueError(err)
+        # Added 31.12.26 [v0.2.0]
+        self.col_num = len(self.columns)
         if column_types == None:
-            self.column_types = (None,) * len(self.columns)
-        elif len(column_types) == len(self.columns):
+            self.column_types = (None,) * self.col_num
+        elif len(column_types) == self.col_num:
             self.column_types = column_types
         else:
-            err = "'column_types', if specified, must be a tuple of the same length as 'columns'."
+            err = "'column_types', if specified, must be a list/tuple of the same length as 'columns'."
             raise ValueError(err)
 
         for row in data:
             if type(row) not in (list, tuple): 
                 err = f"'data' must be a set of lists and/or tuples. (Invalid: {type(row)})"
                 raise TypeError(err)
-            elif len(row) != len(self.columns):
+            elif len(row) != self.col_num:
                 err = "All entries of 'data' must be of the same lenght as 'columns'. "
                 err += f"(Invalid row: {row})"
                 raise ValueError(err)
